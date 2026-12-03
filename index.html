@@ -60,6 +60,23 @@
       </div>
     </div>
 
+    <!-- Sorotan: 3 Teratas Sering Telat -->
+    <section class="bg-white p-4 sm:p-5 rounded-xl shadow-sm border border-slate-200 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-xs">
+            <i class="fa-solid fa-fire"></i>
+          </span>
+          <div>
+            <h2 class="text-xs sm:text-sm font-bold text-slate-800">Sorotan — 3 Teratas Sering Telat</h2>
+            <p class="text-[11px] text-slate-500">Diurutkan berdasarkan frekuensi kejadian telat, lalu total menit telat</p>
+          </div>
+        </div>
+        <span class="text-[10px] font-semibold uppercase tracking-wider bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md">Top 3</span>
+      </div>
+      <div id="top-late-list" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+    </section>
+
     <!-- Controls: Search & Filter -->
     <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-col sm:flex-row gap-3 justify-between items-center">
       <div class="relative w-full sm:w-64">
@@ -120,6 +137,7 @@
 
   <script>
     const TARIF_PER_MENIT = 1000;
+    const NAMA_HARI = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
 
     let globalData = [
       { id: 1, nama: "ALVIN", divisi: "BAR", telat_menit: 0, kejadian: 0, denda: 0, log: [] },
@@ -142,6 +160,30 @@
       { id: 18, nama: "WENDI", divisi: "KITCHEN", telat_menit: 0, kejadian: 0, denda: 0, log: [] },
       { id: 19, nama: "SISI", divisi: "KITCHEN", telat_menit: 0, kejadian: 0, denda: 0, log: [] }
     ];
+
+    function getDayNameFromDate(dateStr, explicitDay) {
+      if (explicitDay && String(explicitDay).trim() !== "") {
+        return String(explicitDay).trim();
+      }
+      if (!dateStr || typeof dateStr !== "string") return "";
+      const match = dateStr.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!match) return "";
+      const year = Number(match[1]);
+      const month = Number(match[2]) - 1;
+      const day = Number(match[3]);
+      const dt = new Date(Date.UTC(year, month, day));
+      if (Number.isNaN(dt.getTime())) return "";
+      return NAMA_HARI[dt.getUTCDay()] || "";
+    }
+
+    function formatTanggalDenganHari(logEntry) {
+      const tgl = logEntry?.tgl ? String(logEntry.tgl).trim() : "";
+      const hari = getDayNameFromDate(tgl, logEntry?.hari);
+      if (hari && tgl) return `${hari}, ${tgl}`;
+      if (hari) return hari;
+      if (tgl) return tgl;
+      return "-";
+    }
 
     function normalizeRecord(item, index) {
       const logs = Array.isArray(item.log) ? item.log : [];
@@ -190,7 +232,49 @@
       } catch (err) {
         setBannerStatus("warn", "Menampilkan data bawaan awal.");
       }
+      renderTopLate();
       renderTable();
+    }
+
+    function renderTopLate() {
+      const container = document.getElementById("top-late-list");
+      const ranked = [...globalData]
+        .filter(item => (Number(item.kejadian) || 0) > 0 || (Number(item.telat_menit) || 0) > 0)
+        .sort((a, b) => {
+          const kejDiff = (Number(b.kejadian) || 0) - (Number(a.kejadian) || 0);
+          if (kejDiff !== 0) return kejDiff;
+          const mntDiff = (Number(b.telat_menit) || 0) - (Number(a.telat_menit) || 0);
+          if (mntDiff !== 0) return mntDiff;
+          return String(a.nama).localeCompare(String(b.nama));
+        })
+        .slice(0, 3);
+
+      if (ranked.length === 0) {
+        container.innerHTML = `<div class="col-span-full text-xs text-slate-400 bg-slate-50 border border-slate-200 rounded-xl p-4 text-center">Belum ada karyawan yang tercatat terlambat.</div>`;
+        return;
+      }
+
+      const badges = [
+        "bg-amber-500 text-slate-950",
+        "bg-slate-300 text-slate-900",
+        "bg-orange-200 text-orange-950"
+      ];
+
+      container.innerHTML = ranked.map((item, idx) => `
+        <button type="button" onclick="showDetail(${item.id})" class="text-left bg-slate-50 hover:bg-amber-50/60 border border-slate-200 hover:border-amber-300 rounded-xl p-3.5 transition flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-6 h-6 rounded-full font-extrabold text-xs flex items-center justify-center shrink-0 ${badges[idx] || "bg-slate-200 text-slate-800"}">#${idx + 1}</span>
+            <div class="min-w-0">
+              <div class="font-bold text-xs sm:text-sm text-slate-800 truncate">${item.nama}</div>
+              <div class="text-[10px] text-slate-500">${item.divisi} • ${item.telat_menit} mnt</div>
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-xs font-extrabold text-rose-600">${item.kejadian}x telat</div>
+            <div class="text-[10px] font-semibold text-slate-600">Rp ${Number(item.denda || 0).toLocaleString("id-ID")}</div>
+          </div>
+        </button>
+      `).join("");
     }
 
     function renderTable() {
@@ -255,18 +339,22 @@
       if (!item.log || item.log.length === 0) {
         content.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Belum ada catatan keterlambatan untuk ${item.nama}.</p>`;
       } else {
-        content.innerHTML = item.log.map(l => `
-          <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 flex justify-between items-center text-xs">
-            <div>
-              <div class="font-bold text-slate-800">${l.tgl || "-"} (${l.shift || "-"}${l.jam_jadwal_mid ? " " + l.jam_jadwal_mid : ""})</div>
-              <div class="text-[10px] text-slate-500">${l.jam ? "Jam Masuk: " + l.jam : "Shift Regular"}${l.jam_jadwal_mid ? " • Jadwal MID: " + l.jam_jadwal_mid : ""}</div>
+        content.innerHTML = item.log.map(l => {
+          const labelHariTanggal = formatTanggalDenganHari(l);
+          const shiftLabel = `${l.shift || "-"}${l.jam_jadwal_mid ? " " + l.jam_jadwal_mid : ""}`;
+          return `
+            <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 flex justify-between items-center text-xs">
+              <div>
+                <div class="font-bold text-slate-800">${labelHariTanggal} • ${shiftLabel}</div>
+                <div class="text-[10px] text-slate-500">${l.jam ? "Jam Masuk: " + l.jam : "Shift Regular"}${l.jam_jadwal_mid ? " • Jadwal MID: " + l.jam_jadwal_mid : ""}</div>
+              </div>
+              <div class="text-right">
+                <span class="font-bold text-rose-600">+${l.menit} Menit</span>
+                <div class="text-[10px] text-slate-400">Rp ${((Number(l.menit) || 0) * TARIF_PER_MENIT).toLocaleString("id-ID")}</div>
+              </div>
             </div>
-            <div class="text-right">
-              <span class="font-bold text-rose-600">+${l.menit} Menit</span>
-              <div class="text-[10px] text-slate-400">Rp ${((Number(l.menit) || 0) * TARIF_PER_MENIT).toLocaleString("id-ID")}</div>
-            </div>
-          </div>
-        `).join("");
+          `;
+        }).join("");
       }
 
       document.getElementById("modal-detail").classList.remove("hidden");
