@@ -68,13 +68,13 @@
             <i class="fa-solid fa-fire"></i>
           </span>
           <div>
-            <h2 class="text-xs sm:text-sm font-bold text-slate-800">Sorotan — 3 Teratas Sering Telat</h2>
+            <h2 class="text-xs sm:text-sm font-bold text-slate-800">Sorotan — 5 Teratas Sering Telat</h2>
             <p class="text-[11px] text-slate-500">Diurutkan berdasarkan frekuensi kejadian telat, lalu total menit telat</p>
           </div>
         </div>
-        <span class="text-[10px] font-semibold uppercase tracking-wider bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md">Top 3</span>
+        <span class="text-[10px] font-semibold uppercase tracking-wider bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md">Top 5</span>
       </div>
-      <div id="top-late-list" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+      <div id="top-late-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
     </section>
 
     <!-- Controls: Search & Filter -->
@@ -247,7 +247,7 @@
           if (mntDiff !== 0) return mntDiff;
           return String(a.nama).localeCompare(String(b.nama));
         })
-        .slice(0, 3);
+        .slice(0, 5);
 
       if (ranked.length === 0) {
         container.innerHTML = `<div class="col-span-full text-xs text-slate-400 bg-slate-50 border border-slate-200 rounded-xl p-4 text-center">Belum ada karyawan yang tercatat terlambat.</div>`;
@@ -257,7 +257,9 @@
       const badges = [
         "bg-amber-500 text-slate-950",
         "bg-slate-300 text-slate-900",
-        "bg-orange-200 text-orange-950"
+        "bg-orange-200 text-orange-950",
+        "bg-indigo-100 text-indigo-900",
+        "bg-teal-100 text-teal-900"
       ];
 
       container.innerHTML = ranked.map((item, idx) => `
