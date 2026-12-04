@@ -222,15 +222,22 @@
     "id": 16,
     "nama": "FADLI",
     "divisi": "KITCHEN",
-    "telat_menit": 13,
-    "kejadian": 1,
-    "denda": 13000,
+    "telat_menit": 37,
+    "kejadian": 2,
+    "denda": 37000,
     "log": [
       {
         "tgl": "2026-12-03",
         "shift": "SORE",
         "menit": 13,
         "jam": "15:43"
+      },
+      {
+        "tgl": "2026-12-04",
+        "shift": "PAGI",
+        "menit": 24,
+        "jam": "07:54",
+        "jam_jadwal_acuan": "07:30"
       }
     ]
   },
