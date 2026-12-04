@@ -68,8 +68,8 @@
             <i class="fa-solid fa-fire"></i>
           </span>
           <div>
-            <h2 class="text-xs sm:text-sm font-bold text-slate-800">Sorotan — 5 Teratas Sering Telat</h2>
-            <p class="text-[11px] text-slate-500">Diurutkan berdasarkan frekuensi kejadian telat, lalu total menit telat</p>
+            <h2 class="text-xs sm:text-sm font-bold text-slate-800">Sorotan — 5 Teratas Potongan Terbanyak</h2>
+            <p class="text-[11px] text-slate-500">Diurutkan berdasarkan nominal potongan/denda terbanyak, lalu total menit & frekuensi telat</p>
           </div>
         </div>
         <span class="text-[10px] font-semibold uppercase tracking-wider bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md">Top 5</span>
@@ -239,12 +239,14 @@
     function renderTopLate() {
       const container = document.getElementById("top-late-list");
       const ranked = [...globalData]
-        .filter(item => (Number(item.kejadian) || 0) > 0 || (Number(item.telat_menit) || 0) > 0)
+        .filter(item => (Number(item.denda) || 0) > 0 || (Number(item.telat_menit) || 0) > 0 || (Number(item.kejadian) || 0) > 0)
         .sort((a, b) => {
-          const kejDiff = (Number(b.kejadian) || 0) - (Number(a.kejadian) || 0);
-          if (kejDiff !== 0) return kejDiff;
+          const dendaDiff = (Number(b.denda) || 0) - (Number(a.denda) || 0);
+          if (dendaDiff !== 0) return dendaDiff;
           const mntDiff = (Number(b.telat_menit) || 0) - (Number(a.telat_menit) || 0);
           if (mntDiff !== 0) return mntDiff;
+          const kejDiff = (Number(b.kejadian) || 0) - (Number(a.kejadian) || 0);
+          if (kejDiff !== 0) return kejDiff;
           return String(a.nama).localeCompare(String(b.nama));
         })
         .slice(0, 5);
@@ -268,12 +270,12 @@
             <span class="w-6 h-6 rounded-full font-extrabold text-xs flex items-center justify-center shrink-0 ${badges[idx] || "bg-slate-200 text-slate-800"}">#${idx + 1}</span>
             <div class="min-w-0">
               <div class="font-bold text-xs sm:text-sm text-slate-800 truncate">${item.nama}</div>
-              <div class="text-[10px] text-slate-500">${item.divisi} • ${item.telat_menit} mnt</div>
+              <div class="text-[10px] text-slate-500">${item.divisi} • ${item.telat_menit} mnt (${item.kejadian}x)</div>
             </div>
           </div>
           <div class="text-right shrink-0">
-            <div class="text-xs font-extrabold text-rose-600">${item.kejadian}x telat</div>
-            <div class="text-[10px] font-semibold text-slate-600">Rp ${Number(item.denda || 0).toLocaleString("id-ID")}</div>
+            <div class="text-xs font-extrabold text-rose-600">Rp ${Number(item.denda || 0).toLocaleString("id-ID")}</div>
+            <div class="text-[10px] font-semibold text-slate-500">Potongan</div>
           </div>
         </button>
       `).join("");
