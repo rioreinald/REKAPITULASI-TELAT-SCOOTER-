@@ -238,16 +238,10 @@
     "id": 17,
     "nama": "RISKI",
     "divisi": "KITCHEN",
-    "telat_menit": 32,
-    "kejadian": 3,
-    "denda": 32000,
+    "telat_menit": 21,
+    "kejadian": 2,
+    "denda": 21000,
     "log": [
-      {
-        "tgl": "2026-12-03",
-        "shift": "SORE",
-        "menit": 11,
-        "jam": "15:41"
-      },
       {
         "tgl": "2026-12-03",
         "shift": "SORE",
