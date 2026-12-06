@@ -139,9 +139,9 @@
     "id": 9,
     "nama": "ZAN",
     "divisi": "BAR",
-    "telat_menit": 455,
+    "telat_menit": 65,
     "kejadian": 3,
-    "denda": 455000,
+    "denda": 65000,
     "log": [
       {
         "tgl": "2026-12-04",
@@ -159,8 +159,8 @@
       {
         "tgl": "2026-12-05",
         "shift": "MIDDLE",
-        "menit": 411,
-        "jam": "20:51",
+        "menit": 21,
+        "jam": "14:21",
         "jam_jadwal_acuan": "14:00"
       }
     ]
