@@ -37,9 +37,9 @@
     "id": 4,
     "nama": "RITO",
     "divisi": "BAR",
-    "telat_menit": 21,
-    "kejadian": 2,
-    "denda": 21000,
+    "telat_menit": 36,
+    "kejadian": 3,
+    "denda": 36000,
     "log": [
       {
         "tgl": "2026-12-03",
@@ -53,6 +53,13 @@
         "shift": "SORE",
         "menit": 10,
         "jam": "15:40"
+      },
+      {
+        "tgl": "2026-12-05",
+        "shift": "SORE",
+        "menit": 15,
+        "jam": "15:45",
+        "jam_jadwal_acuan": "15:30"
       }
     ]
   },
@@ -69,15 +76,22 @@
     "id": 6,
     "nama": "AJI",
     "divisi": "BAR",
-    "telat_menit": 5,
-    "kejadian": 1,
-    "denda": 5000,
+    "telat_menit": 22,
+    "kejadian": 2,
+    "denda": 22000,
     "log": [
       {
         "tgl": "2026-12-03",
         "shift": "PAGI",
         "menit": 5,
         "jam": "07:35",
+        "jam_jadwal_acuan": "07:30"
+      },
+      {
+        "tgl": "2026-12-06",
+        "shift": "PAGI",
+        "menit": 17,
+        "jam": "07:47",
         "jam_jadwal_acuan": "07:30"
       }
     ]
@@ -102,15 +116,22 @@
     "id": 8,
     "nama": "FEBY",
     "divisi": "BAR",
-    "telat_menit": 4,
-    "kejadian": 1,
-    "denda": 4000,
+    "telat_menit": 38,
+    "kejadian": 2,
+    "denda": 38000,
     "log": [
       {
         "tgl": "2026-12-04",
         "shift": "SORE",
         "menit": 4,
         "jam": "15:34"
+      },
+      {
+        "tgl": "2026-12-06",
+        "shift": "PAGI",
+        "menit": 34,
+        "jam": "08:04",
+        "jam_jadwal_acuan": "07:30"
       }
     ]
   },
@@ -118,9 +139,9 @@
     "id": 9,
     "nama": "ZAN",
     "divisi": "BAR",
-    "telat_menit": 44,
-    "kejadian": 2,
-    "denda": 44000,
+    "telat_menit": 455,
+    "kejadian": 3,
+    "denda": 455000,
     "log": [
       {
         "tgl": "2026-12-04",
@@ -134,6 +155,13 @@
         "menit": 21,
         "jam": "14:21",
         "jam_jadwal_acuan": "14:00"
+      },
+      {
+        "tgl": "2026-12-05",
+        "shift": "MIDDLE",
+        "menit": 411,
+        "jam": "20:51",
+        "jam_jadwal_acuan": "14:00"
       }
     ]
   },
@@ -141,15 +169,22 @@
     "id": 10,
     "nama": "GILANG",
     "divisi": "BAR",
-    "telat_menit": 12,
-    "kejadian": 1,
-    "denda": 12000,
+    "telat_menit": 49,
+    "kejadian": 2,
+    "denda": 49000,
     "log": [
       {
         "tgl": "2026-12-03",
         "shift": "SORE",
         "menit": 12,
         "jam": "15:42",
+        "jam_jadwal_acuan": "15:30"
+      },
+      {
+        "tgl": "2026-12-05",
+        "shift": "SORE",
+        "menit": 37,
+        "jam": "16:07",
         "jam_jadwal_acuan": "15:30"
       }
     ]
@@ -229,9 +264,9 @@
     "id": 16,
     "nama": "FADLI",
     "divisi": "KITCHEN",
-    "telat_menit": 53,
-    "kejadian": 3,
-    "denda": 53000,
+    "telat_menit": 93,
+    "kejadian": 4,
+    "denda": 93000,
     "log": [
       {
         "tgl": "2026-12-03",
@@ -247,10 +282,17 @@
         "jam_jadwal_acuan": "07:30"
       },
       {
-        "tgl": "2026-12-04",
+        "tgl": "2026-12-05",
         "shift": "PAGI",
         "menit": 16,
         "jam": "07:46",
+        "jam_jadwal_acuan": "07:30"
+      },
+      {
+        "tgl": "2026-12-06",
+        "shift": "PAGI",
+        "menit": 40,
+        "jam": "08:10",
         "jam_jadwal_acuan": "07:30"
       }
     ]
@@ -259,9 +301,9 @@
     "id": 17,
     "nama": "RISKI",
     "divisi": "KITCHEN",
-    "telat_menit": 21,
-    "kejadian": 2,
-    "denda": 21000,
+    "telat_menit": 33,
+    "kejadian": 3,
+    "denda": 33000,
     "log": [
       {
         "tgl": "2026-12-03",
@@ -274,6 +316,13 @@
         "shift": "SORE",
         "menit": 10,
         "jam": "15:40"
+      },
+      {
+        "tgl": "2026-12-05",
+        "shift": "SORE",
+        "menit": 12,
+        "jam": "15:42",
+        "jam_jadwal_acuan": "15:30"
       }
     ]
   },
@@ -290,15 +339,22 @@
     "id": 19,
     "nama": "SISI",
     "divisi": "KITCHEN",
-    "telat_menit": 13,
-    "kejadian": 1,
-    "denda": 13000,
+    "telat_menit": 14,
+    "kejadian": 2,
+    "denda": 14000,
     "log": [
       {
         "tgl": "2026-12-04",
         "shift": "PAGI",
         "menit": 13,
         "jam": "07:43"
+      },
+      {
+        "tgl": "2026-12-05",
+        "shift": "PAGI",
+        "menit": 1,
+        "jam": "07:31",
+        "jam_jadwal_acuan": "07:30"
       }
     ]
   }
