@@ -219,9 +219,9 @@
     "id": 10,
     "nama": "GILANG",
     "divisi": "BAR",
-    "telat_menit": 154,
-    "kejadian": 6,
-    "denda": 154000,
+    "telat_menit": 124,
+    "kejadian": 5,
+    "denda": 124000,
     "log": [
       {
         "tgl": "2026-12-03",
@@ -245,24 +245,17 @@
         "jam_jadwal_acuan": "15:30"
       },
       {
-        "tgl": "2026-12-04",
-        "shift": "SORE",
-        "menit": 31,
-        "jam": "16:01",
-        "jam_jadwal_acuan": "15:30"
-      },
-      {
-        "tgl": "2026-12-08",
-        "shift": "SORE",
-        "menit": 30,
-        "jam": "16:00",
-        "jam_jadwal_acuan": "15:30"
-      },
-      {
         "tgl": "2026-12-10",
         "shift": "SORE",
         "menit": 14,
         "jam": "15:44",
+        "jam_jadwal_acuan": "15:30"
+      },
+      {
+        "tgl": "2026-12-07",
+        "shift": "SORE",
+        "menit": 31,
+        "jam": "16:01",
         "jam_jadwal_acuan": "15:30"
       }
     ]
@@ -324,27 +317,50 @@
     "id": 14,
     "nama": "RONI",
     "divisi": "KITCHEN",
-    "telat_menit": 0,
-    "kejadian": 0,
-    "denda": 0,
-    "log": []
+    "telat_menit": 46,
+    "kejadian": 2,
+    "denda": 46000,
+    "log": [
+      {
+        "tgl": "2026-12-07",
+        "shift": "SORE",
+        "menit": 41,
+        "jam": "16:11",
+        "jam_jadwal_acuan": "15:30"
+      },
+      {
+        "tgl": "2026-12-09",
+        "shift": "PAGI",
+        "menit": 5,
+        "jam": "07:35",
+        "jam_jadwal_acuan": "07:30"
+      }
+    ]
   },
   {
     "id": 15,
     "nama": "SITI",
     "divisi": "KITCHEN",
-    "telat_menit": 0,
-    "kejadian": 0,
-    "denda": 0,
-    "log": []
+    "telat_menit": 5,
+    "kejadian": 1,
+    "denda": 5000,
+    "log": [
+      {
+        "tgl": "2026-12-07",
+        "shift": "SORE",
+        "menit": 5,
+        "jam": "15:35",
+        "jam_jadwal_acuan": "15:30"
+      }
+    ]
   },
   {
     "id": 16,
     "nama": "FADLI",
     "divisi": "KITCHEN",
-    "telat_menit": 93,
-    "kejadian": 4,
-    "denda": 93000,
+    "telat_menit": 101,
+    "kejadian": 5,
+    "denda": 101000,
     "log": [
       {
         "tgl": "2026-12-03",
@@ -372,6 +388,13 @@
         "menit": 40,
         "jam": "08:10",
         "jam_jadwal_acuan": "07:30"
+      },
+      {
+        "tgl": "2026-12-09",
+        "shift": "SORE",
+        "menit": 8,
+        "jam": "15:38",
+        "jam_jadwal_acuan": "15:30"
       }
     ]
   },
@@ -379,9 +402,9 @@
     "id": 17,
     "nama": "RISKI",
     "divisi": "KITCHEN",
-    "telat_menit": 33,
-    "kejadian": 3,
-    "denda": 33000,
+    "telat_menit": 83,
+    "kejadian": 5,
+    "denda": 83000,
     "log": [
       {
         "tgl": "2026-12-03",
@@ -400,6 +423,20 @@
         "shift": "SORE",
         "menit": 12,
         "jam": "15:42",
+        "jam_jadwal_acuan": "15:30"
+      },
+      {
+        "tgl": "2026-12-09",
+        "shift": "SORE",
+        "menit": 29,
+        "jam": "15:59",
+        "jam_jadwal_acuan": "15:30"
+      },
+      {
+        "tgl": "2026-12-10",
+        "shift": "SORE",
+        "menit": 21,
+        "jam": "15:51",
         "jam_jadwal_acuan": "15:30"
       }
     ]
