@@ -296,9 +296,9 @@
     "id": 10,
     "nama": "GILANG",
     "divisi": "BAR",
-    "telat_menit": 156,
-    "kejadian": 7,
-    "denda": 156000,
+    "telat_menit": 206,
+    "kejadian": 8,
+    "denda": 206000,
     "log": [
       {
         "tgl": "2026-12-03",
@@ -347,6 +347,13 @@
         "shift": "SORE",
         "menit": 2,
         "jam": "15:32",
+        "jam_jadwal_acuan": "15:30"
+      },
+      {
+        "tgl": "2026-12-13",
+        "shift": "SORE",
+        "menit": 50,
+        "jam": "16:20",
         "jam_jadwal_acuan": "15:30"
       }
     ]
