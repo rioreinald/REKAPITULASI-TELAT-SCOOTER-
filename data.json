@@ -37,9 +37,9 @@
     "id": 4,
     "nama": "RITO",
     "divisi": "BAR",
-    "telat_menit": 56,
-    "kejadian": 5,
-    "denda": 56000,
+    "telat_menit": 71,
+    "kejadian": 8,
+    "denda": 71000,
     "log": [
       {
         "tgl": "2026-12-03",
@@ -74,6 +74,27 @@
         "menit": 9,
         "jam": "15:39",
         "jam_jadwal_acuan": "15:30"
+      },
+      {
+        "tgl": "2026-12-11",
+        "shift": "SORE",
+        "menit": 3,
+        "jam": "15:33",
+        "jam_jadwal_acuan": "15:30"
+      },
+      {
+        "tgl": "2026-12-12",
+        "shift": "SORE",
+        "menit": 9,
+        "jam": "15:39",
+        "jam_jadwal_acuan": "15:30"
+      },
+      {
+        "tgl": "2026-12-14",
+        "shift": "SORE",
+        "menit": 3,
+        "jam": "15:33",
+        "jam_jadwal_acuan": "15:30"
       }
     ]
   },
@@ -98,9 +119,9 @@
     "id": 6,
     "nama": "AJI",
     "divisi": "BAR",
-    "telat_menit": 50,
-    "kejadian": 4,
-    "denda": 50000,
+    "telat_menit": 89,
+    "kejadian": 6,
+    "denda": 89000,
     "log": [
       {
         "tgl": "2026-12-03",
@@ -129,6 +150,20 @@
         "menit": 5,
         "jam": "07:35",
         "jam_jadwal_acuan": "07:30"
+      },
+      {
+        "tgl": "2026-12-11",
+        "shift": "PAGI",
+        "menit": 8,
+        "jam": "07:38",
+        "jam_jadwal_acuan": "07:30"
+      },
+      {
+        "tgl": "2026-12-14",
+        "shift": "PAGI",
+        "menit": 31,
+        "jam": "08:01",
+        "jam_jadwal_acuan": "07:30"
       }
     ]
   },
@@ -136,9 +171,9 @@
     "id": 7,
     "nama": "MEGA",
     "divisi": "BAR",
-    "telat_menit": 3,
-    "kejadian": 2,
-    "denda": 3000,
+    "telat_menit": 15,
+    "kejadian": 4,
+    "denda": 15000,
     "log": [
       {
         "tgl": "2026-12-04",
@@ -152,6 +187,20 @@
         "menit": 1,
         "jam": "15:31",
         "jam_jadwal_acuan": "15:30"
+      },
+      {
+        "tgl": "2026-12-12",
+        "shift": "SORE",
+        "menit": 2,
+        "jam": "15:32",
+        "jam_jadwal_acuan": "15:30"
+      },
+      {
+        "tgl": "2026-12-13",
+        "shift": "SORE",
+        "menit": 10,
+        "jam": "15:40",
+        "jam_jadwal_acuan": "15:30"
       }
     ]
   },
@@ -159,9 +208,9 @@
     "id": 8,
     "nama": "FEBY",
     "divisi": "BAR",
-    "telat_menit": 53,
-    "kejadian": 3,
-    "denda": 53000,
+    "telat_menit": 110,
+    "kejadian": 6,
+    "denda": 110000,
     "log": [
       {
         "tgl": "2026-12-04",
@@ -182,6 +231,27 @@
         "menit": 15,
         "jam": "15:45",
         "jam_jadwal_acuan": "15:30"
+      },
+      {
+        "tgl": "2026-12-12",
+        "shift": "PAGI",
+        "menit": 28,
+        "jam": "07:58",
+        "jam_jadwal_acuan": "07:30"
+      },
+      {
+        "tgl": "2026-12-13",
+        "shift": "MIDDLE",
+        "menit": 16,
+        "jam": "14:16",
+        "jam_jadwal_acuan": "14:00"
+      },
+      {
+        "tgl": "2026-12-14",
+        "shift": "SORE",
+        "menit": 13,
+        "jam": "15:43",
+        "jam_jadwal_acuan": "15:30"
       }
     ]
   },
@@ -189,9 +259,9 @@
     "id": 9,
     "nama": "ZAN",
     "divisi": "BAR",
-    "telat_menit": 65,
-    "kejadian": 3,
-    "denda": 65000,
+    "telat_menit": 66,
+    "kejadian": 4,
+    "denda": 66000,
     "log": [
       {
         "tgl": "2026-12-04",
@@ -212,6 +282,13 @@
         "menit": 21,
         "jam": "14:21",
         "jam_jadwal_acuan": "14:00"
+      },
+      {
+        "tgl": "2026-12-13",
+        "shift": "PAGI",
+        "menit": 1,
+        "jam": "07:31",
+        "jam_jadwal_acuan": "07:30"
       }
     ]
   },
@@ -219,9 +296,9 @@
     "id": 10,
     "nama": "GILANG",
     "divisi": "BAR",
-    "telat_menit": 154,
-    "kejadian": 6,
-    "denda": 154000,
+    "telat_menit": 156,
+    "kejadian": 7,
+    "denda": 156000,
     "log": [
       {
         "tgl": "2026-12-03",
@@ -263,6 +340,13 @@
         "shift": "SORE",
         "menit": 30,
         "jam": "16:00",
+        "jam_jadwal_acuan": "15:30"
+      },
+      {
+        "tgl": "2026-12-11",
+        "shift": "SORE",
+        "menit": 2,
+        "jam": "15:32",
         "jam_jadwal_acuan": "15:30"
       }
     ]
